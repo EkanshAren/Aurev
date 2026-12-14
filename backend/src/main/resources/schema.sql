@@ -21,24 +21,7 @@ CREATE TABLE IF NOT EXISTS gst_notices (
     INDEX idx_notices_form_type (form_type)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE IF NOT EXISTS gstr2b_invoices (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    notice_id BIGINT NOT NULL,
-    supplier_gstin VARCHAR(15) NOT NULL,
-    supplier_name VARCHAR(255),
-    invoice_number VARCHAR(64) NOT NULL,
-    invoice_date VARCHAR(32),
-    taxable_value DECIMAL(15, 2) NOT NULL DEFAULT 0.00,
-    igst DECIMAL(15, 2) NOT NULL DEFAULT 0.00,
-    cgst DECIMAL(15, 2) NOT NULL DEFAULT 0.00,
-    sgst DECIMAL(15, 2) NOT NULL DEFAULT 0.00,
-    total_itc DECIMAL(15, 2) NOT NULL DEFAULT 0.00,
-    itc_availability VARCHAR(16) DEFAULT 'Y',
-    CONSTRAINT fk_gstr2b_notice FOREIGN KEY (notice_id)
-        REFERENCES gst_notices (id) ON DELETE CASCADE,
-    UNIQUE KEY uq_gstr2b_notice_inv (notice_id, supplier_gstin, invoice_number),
-    INDEX idx_gstr2b_notice_supplier (notice_id, supplier_gstin)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 
 CREATE TABLE IF NOT EXISTS purchase_register_invoices (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
@@ -73,6 +56,24 @@ CREATE TABLE IF NOT EXISTS legal_provisions (
     FULLTEXT KEY ft_legal_corpus (title, section_ref, summary, full_text)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS gstr2b_invoices (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    notice_id BIGINT NOT NULL,
+    supplier_gstin VARCHAR(15) NOT NULL,
+    supplier_name VARCHAR(255),
+    invoice_number VARCHAR(64) NOT NULL,
+    invoice_date VARCHAR(32),
+    taxable_value DECIMAL(15, 2) NOT NULL DEFAULT 0.00,
+    igst DECIMAL(15, 2) NOT NULL DEFAULT 0.00,
+    cgst DECIMAL(15, 2) NOT NULL DEFAULT 0.00,
+    sgst DECIMAL(15, 2) NOT NULL DEFAULT 0.00,
+    total_itc DECIMAL(15, 2) NOT NULL DEFAULT 0.00,
+    itc_availability VARCHAR(16) DEFAULT 'Y',
+    CONSTRAINT fk_gstr2b_notice FOREIGN KEY (notice_id)
+        REFERENCES gst_notices (id) ON DELETE CASCADE,
+    UNIQUE KEY uq_gstr2b_notice_inv (notice_id, supplier_gstin, invoice_number),
+    INDEX idx_gstr2b_notice_supplier (notice_id, supplier_gstin)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE TABLE IF NOT EXISTS draft_replies (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     notice_id BIGINT NOT NULL,
